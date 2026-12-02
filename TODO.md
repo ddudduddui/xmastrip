@@ -1345,3 +1345,27 @@ products/3509066 · 4시간 · 한국어 · 대중교통 이동 · 최소 4명.
 **`read_page`(접근성 트리)로 읽어야** 전체가 한 번에 나온다. 목록 패널이 안 뜰 때는
 탭을 앞으로 가져온 뒤 **force 재탐색 + 7초 대기**하면 렌더링된다.
 목록 항목의 **분류 자리에 「임시 휴업」이 찍히므로** 휴업 판별은 목록만 봐도 된다.
+
+### 추가 완료 — 목록에만 있던 식당·카페 20곳 (2026-12-02)
+
+앱 127 → **147곳**. 도시별 부다페스트 48 · 비엔나 51 · 프라하 40 · 잘츠부르크 5 · 드레스덴 3.
+
+- **부다페스트 5** — 몽크스 비스트로 · Párisi Udvar · Freyja · Stühmer Márkabolt · **Déryné Bakery**
+- **비엔나 8** — Griechenbeisl · Motto am Fluss · Chili & Cheesy · Vollpension ·
+  Zum weißen Rauchfangkehrer · 스트랜드 카페 · 카페 스펠 · Hi-coffee
+- **프라하 5** — Bageterie Boulevard · Isaac's BBQ · 카페 루브르 · 프라하 성 스타벅스 · Coffee & Waffles
+- **잘츠부르크 1** — Cafe Konditorei Fürst (원조 모차르트쿠겔)
+- **드레스덴 1** — CAMONDAS 프라우엔교회점 (기존 CAMONDAS 와 다른 지점)
+
+**넣지 않은 것** — 드레스덴 목록의 젬퍼오퍼·브륄의 테라스·츠빙거·프라우엔교회·중앙역·TK Maxx
+(식당·카페가 아니라 이미 일정·장소 탭에 있는 명소다), 부다페스트 Gyakorló Jégcsarnok(아이스링크).
+
+**좌표를 넣은 곳 13** / **못 넣은 곳 7** — Stühmer Márkabolt · 카페 스펠 · Hi-coffee ·
+Bageterie Boulevard(체인이라 지점 불명) · Isaac's BBQ · 프라하 성 스타벅스 · Coffee & Waffles.
+Nominatim 에 없거나 지점이 특정되지 않아 넣지 않았다. 해당 항목에는
+「📌 좌표 미확보 — 지도에서 이름으로 검색된다」를 적어 두었다. 🗺️·📍 모두 이름 검색으로 동작한다.
+앱 전체로는 좌표 없는 q 가 **28곳**이다(기존 21 + 신규 7).
+
+**대조에서 놓칠 뻔한 것** — 이름이 비슷해 같은 곳으로 묶였던 2건을 다시 확인해 건졌다.
+앱의 `Déryné`(비스트로·식당)와 목록의 `Déryné Bakery`(제과점)는 **다른 곳**이고,
+`CAMONDAS` 는 드레스덴에 **두 지점**이 있다. 느슨한 이름 매칭은 이런 걸 놓친다.
