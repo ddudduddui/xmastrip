@@ -1296,3 +1296,52 @@ products/3509066 · 4시간 · 한국어 · 대중교통 이동 · 최소 4명.
 
 집합 장소 q 로 쓴 `Szent Istvan Bazilika Budapest` 에 **좌표가 없어** 채웠다
 (47.50078,19.05397 · 검색어 `Szent István-bazilika`). 좌표 없는 q 가 11 → 10곳으로 줄었다.
+
+## 2026-12-02 · 구글맵 목록 8개 전수 대조 (출발 D-19)
+
+「출발 2~3주 전 식당 운영시간·휴무 전수 재확인」 항목을 수행했다.
+공유 목록 8개를 전부 열어 앱 데이터(127곳)와 대조했다.
+
+| 목록 | 곳 |
+|---|---|
+| 부다페스트 식당 34 · 카페 15 | 49 |
+| 빈 식당 32 · 카페 19 | 51 |
+| 프라하 식당 21 · 카페 20 | 41 |
+| 잘츠부르크 5 · 드레스덴 9 | 14 |
+| **합계** | **155** |
+
+### 상태가 바뀐 3곳 — 앱 수정 완료
+
+- ✅ **Retro Lángos**(부다페스트) — **영업 재개.** 앱의 「임시 휴업」이 묵은 정보였다.
+  구글 장소 페이지에서 「영업 중 · 22:00 종료」 확인. 태그 제거 + 분류를 헝가리 레스토랑으로
+- ⚠️ **Ferrari Gelato**(빈 카페) — **임시 휴업으로 바뀌었다.** 앱에 표시가 없어 추가
+- ⚠️ **Fabi's Frozen Yogurt**(잘츠부르크) — **임시 휴업으로 바뀌었다.** 앱에 표시가 없어 추가
+
+### 그대로인 휴업 2곳 — 앱 표시 정확
+
+- **카페 첸트랄**(빈) — 여전히 임시 휴업. 12/25·12/27 카페 대안이라 영향이 있다
+- **Chilai Ringstraßen Galerien**(빈) — 여전히 임시 휴업
+
+### 목록에 있으나 앱에 없는 곳
+
+- **부다페스트 5** — 몽크스 비스트로(12/24 예약 취소분) · Gyakorló Jégcsarnok(아이스링크) ·
+  Stühmer Márkabolt(초콜릿) · Párisi Udvar · Freyja
+- **비엔나 8** — Chili & Cheesy · Vollpension · Griechenbeisl · Zum weißen Rauchfangkehrer ·
+  스트랜드 카페 · Motto am Fluss · 카페 스펠 · Hi-coffee
+- **프라하 5** — Bageterie Boulevard · Isaac's BBQ · 카페 루브르 · 프라하 성 스타벅스 ·
+  Coffee & Waffles
+- **잘츠부르크 1** — Cafe Konditorei Fürst
+- **드레스덴 6** — 젬퍼오퍼·브륄의 테라스·츠빙거·프라우엔교회·중앙역·TK Maxx
+  (음식점이 아니라 이미 일정·장소 탭에 있는 명소들이다)
+
+### 이름만 다른 동일 장소 3건 (중복 아님)
+
+앱 `Hell's Kitchen – Hungarian Restaurant` = 목록 `Hungarian Hell's Kitchen` ·
+앱 `Cukrarna Mysak` = 목록 `Myšák Vodičkova` · 앱 `아우구스티너` = 목록 `Augustiner an der Frauenkirche`
+
+### 방법 메모
+
+구글맵 공유 목록은 `innerText`·`textContent` 로 읽히지 않는다(이름이 aria-label 에만 있다).
+**`read_page`(접근성 트리)로 읽어야** 전체가 한 번에 나온다. 목록 패널이 안 뜰 때는
+탭을 앞으로 가져온 뒤 **force 재탐색 + 7초 대기**하면 렌더링된다.
+목록 항목의 **분류 자리에 「임시 휴업」이 찍히므로** 휴업 판별은 목록만 봐도 된다.
