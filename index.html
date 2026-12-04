@@ -578,7 +578,7 @@ select,input[type=text]{width:100%;padding:11px 12px;font-size:14px;background:v
       <button class="b wide" onclick="op('https://search.naver.com/search.naver?query=' + encodeURIComponent('환율'))">🔎 네이버 환율</button>
     </div>
     <div class="note" style="margin:9px 0 2px">네이버 <b>매매기준율</b>을 보고 아래에 직접 입력하면 계산기·경비 집계에 함께 반영됩니다. (1단위 = 원)</div>
-    <div class="note" style="margin:7px 0 2px">💳 <b>실제 카드 결제로 확인한 환율</b> — 위 자동 갱신값과 비교<br>🇦🇹 유로 — 쇤브룬 <b>1,588원</b>(2026-09) → DB 기차 <b>1,504원</b>(2026-10-14) · ÖBB 기차 3건 <b>1,492~1,494원</b>(2026-10-14)<br>🇨🇿 코루나 — 체코 필하모닉 <b>63.0원</b><br>자동 갱신값(ECB)과 <b>거의 일치</b>합니다. 카드 결제가 조금 높은 만큼이 <b>카드사 수수료·스프레드</b>입니다 — 유로는 0.2% 수준, 코루나는 2% 안팎입니다. <b>현지 결제액은 여기 계산보다 1~2% 더 나온다고 보면 됩니다.</b></div>
+    <div class="note" style="margin:7px 0 2px">💳 <b>실제 카드 결제로 확인한 환율</b> — <b>결제한 날의</b> ECB 값과 비교한 것입니다<br>🇦🇹 유로 — 쇤브룬 <b>1,588원</b>(2026-09) → DB 기차 <b>1,504원</b>(2026-10-14) · ÖBB 기차 3건 <b>1,492~1,494원</b>(2026-10-14)<br>🇨🇿 코루나 — 체코 필하모닉 <b>63.0원</b>(2026-10)<br>각각 <b>그 날짜의 ECB 값과 거의 일치</b>했고, 카드 결제가 조금 높은 만큼이 <b>카드사 수수료·스프레드</b>입니다 — 유로는 0.2% 수준, 코루나는 2% 안팎. <b>현지 결제액은 위 계산기 값보다 1~2% 더 나온다고 보면 됩니다.</b><br>⚠️ <b>이 숫자들을 지금 환율과 바로 견주지 마세요.</b> 2026-08 이후 원이 <b>13~14% 강해져</b> 유로 기준값이 1,646원 → <b>1,430.8원</b>(2026-12-03)으로 내렸습니다. 1,588원은 9월의 값이지 지금 비싼 환율이 아닙니다</div>
     <table class="rtab" id="rtab"></table>
     <div class="btns" style="margin-top:9px">
       <button class="b go wide" onclick="saveManual()">입력한 환율 적용</button>
@@ -3070,9 +3070,12 @@ function renderT(){
 }
 
 /* ══════════════ 환율 ══════════════ */
-/* 기준값: 2026-08-04 ECB 매매기준율 교차확인 (frankfurter.dev + open.er-api.com) */
-const RATE_BASE={HUF:4.52,EUR:1646,CZK:68.0,KRW:1};
-const RATE_BASE_AT='2026-08-04';
+/* 기준값: 2026-12-03 ECB 매매기준율 교차확인 (frankfurter.dev + open.er-api.com)
+   2026-08-04 기준값(EUR 1646 · HUF 4.52 · CZK 68.0)에서 세 통화 모두 13~14% 내렸다.
+   원이 그만큼 강해진 것이라 현지 물가의 원화 환산이 전부 싸졌다.
+   ⚠️ 예산 탭의 확정 소계는 결제 당시 실제 청구액이라 이 환율과 무관하다 — 건드리지 말 것. */
+const RATE_BASE={HUF:3.872,EUR:1430.8,CZK:58.81,KRW:1};
+const RATE_BASE_AT='2026-12-03';
 const RKEY='xmas-trip-2026-rate';
 const CURINFO={
   HUF:{fl:'🇭🇺',ct:'헝가리',nm:'포린트',city:'부다페스트',dec:2},
