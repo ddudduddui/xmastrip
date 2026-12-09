@@ -14,7 +14,12 @@
    em() 의 정규식이 `/\\*\\*([^*]+)\\*\\*/g` 라, 중첩되면 **엉뚱한 구간이 굵게 나온다.**
    별표가 화면에 남지는 않아서 눈으로는 절대 못 잡는다.
 
-둘 다 통과하면 exit 0, 하나라도 걸리면 exit 1.
+3. **중복 키** — 한 객체 안에 `ds:` 같은 키가 두 번 들어간 곳.
+   JS 는 **뒤엣것이 앞엣것을 조용히 덮는다** — 에러도 안 나고 화면에도 안 뜨니
+   적어 둔 내용이 통째로 사라진 줄 아무도 모른다.
+   항목에 내용을 덧붙일 때 키를 새로 쓰면 생긴다.
+
+셋 다 통과하면 exit 0, 하나라도 걸리면 exit 1.
 """
 import io
 import re
@@ -84,8 +89,50 @@ def check_markup(text):
     return bad
 
 
+def check_dupkeys(text):
+    """한 객체 리터럴 안에 같은 키가 두 번 — 뒤엣것이 앞엣것을 조용히 덮는다."""
+    i, n = 0, len(text)
+    seen, starts, bad = [], [], []
+    while i < n:
+        c = text[i]
+        if c == "'":                      # 문자열은 통째로 건너뛴다
+            j = i + 1
+            while j < n:
+                if text[j] == BS:
+                    j += 2
+                    continue
+                if text[j] == "'" or text[j] == chr(10):
+                    break
+                j += 1
+            i = j + 1
+            continue
+        if c == '{':
+            seen.append({})
+            starts.append(i)
+            i += 1
+            continue
+        if c == '}':
+            if seen:
+                seen.pop()
+                starts.pop()
+            i += 1
+            continue
+        m = re.match(r'([A-Za-z_]\w*)\s*:', text[i:i + 16])
+        if m and seen and (i == 0 or text[i - 1] in '{, ' + chr(10)):
+            k = m.group(1)
+            if k in seen[-1]:
+                bad.append((text.count(chr(10), 0, i) + 1, k,
+                            text[starts[-1]:starts[-1] + 70]))
+            seen[-1][k] = 1
+            i += m.end()
+            continue
+        i += 1
+    return bad
+
+
 commas = check_commas(src)
 markup = check_markup(src)
+dupes = check_dupkeys(src)
 
 print('검사 대상:', PATH)
 print()
@@ -108,4 +155,13 @@ if markup:
 else:
     print('✅ 마크업 균형 정상')
 
-sys.exit(1 if (commas or markup) else 0)
+if dupes:
+    print('🟠 중복 키 %d 건 — 뒤엣것이 앞엣것을 덮어 내용이 사라진다' % len(dupes))
+    for n, k, ctx in dupes:
+        print('  line %d : %s 가 두 번' % (n, k))
+        print('    %s...' % ctx.replace(chr(10), ' '))
+    print()
+else:
+    print('✅ 중복 키 없음')
+
+sys.exit(1 if (commas or markup or dupes) else 0)
