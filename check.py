@@ -14,12 +14,17 @@
    em() 의 정규식이 `/\\*\\*([^*]+)\\*\\*/g` 라, 중첩되면 **엉뚱한 구간이 굵게 나온다.**
    별표가 화면에 남지는 않아서 눈으로는 절대 못 잡는다.
 
-3. **중복 키** — 한 객체 안에 `ds:` 같은 키가 두 번 들어간 곳.
+3. **따옴표 짝** — 데이터 줄의 작은따옴표가 홀수인 곳.
+   항목을 지우면서 앞 줄 끝 쉼표를 안 지우면 `'...',']},` 가 되는데,
+   **다른 세 검사가 전부 통과하고 build-offline.py 도 멀쩡히 돈다.**
+   브라우저만 백지가 된다. 2026-12-10 에 실제로 당해서 넣었다.
+
+4. **중복 키** — 한 객체 안에 `ds:` 같은 키가 두 번 들어간 곳.
    JS 는 **뒤엣것이 앞엣것을 조용히 덮는다** — 에러도 안 나고 화면에도 안 뜨니
    적어 둔 내용이 통째로 사라진 줄 아무도 모른다.
    항목에 내용을 덧붙일 때 키를 새로 쓰면 생긴다.
 
-셋 다 통과하면 exit 0, 하나라도 걸리면 exit 1.
+넷 다 통과하면 exit 0, 하나라도 걸리면 exit 1.
 """
 import io
 import re
@@ -130,9 +135,46 @@ def check_dupkeys(text):
     return bad
 
 
+def check_quotes(text):
+    """데이터 줄에서 작은따옴표 개수가 홀수인 곳 — 문자열이 안 닫힌 것이다.
+
+    항목을 지울 때 앞 줄의 끝 쉼표를 안 지우면 이렇게 된다.
+
+        '항공권/숙소 예약 확인서']},        <- 맞다 (따옴표 2개)
+        '항공권/숙소 예약 확인서',']},      <- 깨졌다 (따옴표 3개)
+
+    뒤엣것은 `']},` 가 새 문자열을 열어 **JS 전체가 SyntaxError 로 죽는다.**
+    그런데 쉼표 검사도, 마크업 검사도, 중복 키 검사도 전부 통과하고
+    build-offline.py 도 멀쩡히 돈다. 2026-12-10 에 실제로 당했다.
+    """
+    bad = []
+    for n, line in enumerate(text.split(chr(10)), start=1):
+        st = line.strip()
+        if not (st.startswith("'") or st.startswith('{')):
+            continue
+        # 줄을 훑으며 따옴표 안/밖을 추적한다. 큰따옴표 안의 아포스트로피
+        # (예: "Pork's", "St. Stephen's")를 세지 않으려면 이게 필요하다.
+        q, i = None, 0
+        while i < len(line):
+            c = line[i]
+            if c == BS:
+                i += 2
+                continue
+            if q is None:
+                if c == "'" or c == '"':
+                    q = c
+            elif c == q:
+                q = None
+            i += 1
+        if q is not None:
+            bad.append((n, '%s 로 연 문자열이 줄 끝에서 안 닫혔다' % q, st[:90]))
+    return bad
+
+
 commas = check_commas(src)
 markup = check_markup(src)
 dupes = check_dupkeys(src)
+quotes = check_quotes(src)
 
 print('검사 대상:', PATH)
 print()
@@ -164,4 +206,13 @@ if dupes:
 else:
     print('✅ 중복 키 없음')
 
-sys.exit(1 if (commas or markup or dupes) else 0)
+if quotes:
+    print('🔴 따옴표 짝 안 맞음 %d 건 — 이대로면 앱이 백지가 된다' % len(quotes))
+    for n, why, st in quotes:
+        print('  line %d : %s' % (n, why))
+        print('    %s' % st)
+    print()
+else:
+    print('✅ 따옴표 짝 정상')
+
+sys.exit(1 if (commas or markup or dupes or quotes) else 0)
