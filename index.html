@@ -594,17 +594,18 @@ select,input[type=text]{width:100%;padding:11px 12px;font-size:14px;background:v
     <div class="row"><span class="k">비엔나 숙소 4박</span><span class="v">1,437,365원</span></div>
     <div class="row"><span class="k">프라하 숙소 4박</span><span class="v">1,547,836원</span></div>
     <div class="row"><span class="k">쇤브룬 궁전 입장권 2인 (€84)</span><span class="v">133,422원</span></div>
+    <div class="row"><span class="k">프라하성 입장권 2인 (12/31)</span><span class="v">47,841원</span></div>
     <div class="row"><span class="k">체코 필하모닉 2인 (4,600 Kč)</span><span class="v">289,877원</span></div>
     <div class="row"><span class="k">🎧 12/26 비엔나 투어 2인</span><span class="v">112,000원</span></div>
     <div class="row"><span class="k">프라하↔드레스덴 기차 2인 (€97.96)</span><span class="v">147,292원</span></div>
     <div class="row"><span class="k">부다페스트→비엔나 기차 2인 + 좌석 (€35.80)</span><span class="v">53,481원</span></div>
     <div class="row"><span class="k">빈↔잘츠부르크 기차 2인 왕복 + 좌석 (€110.60)</span><span class="v">164,962원</span></div>
     <div class="row"><span class="k">비엔나→프라하 기차 2인 + 좌석 (€90.40)</span><span class="v">134,916원</span></div>
-    <div class="row big"><span class="k">확정 소계</span><span class="v">약 7,389,910원</span></div>
+    <div class="row big"><span class="k">확정 소계</span><span class="v">약 7,437,751원</span></div>
     <div class="hr"></div>
     <div class="grid2">
       <div class="mini"><div class="k">예산 총액</div><div class="v">1,000만 원</div></div>
-      <div class="mini"><div class="k">잔여 (대략)</div><div class="v" style="color:var(--gr2)">약 261만 원</div></div>
+      <div class="mini"><div class="k">잔여 (대략)</div><div class="v" style="color:var(--gr2)">약 256만 원</div></div>
     </div>    <div class="note">온천·기차·투어 / 식비·잡비 미확정 · <b>벨베데레(12/26)는 가이드 투어로 가며 현금 결제</b>라 선결제 입장권에서 빠졌다 · 입장권은 실제 결제 원화 기준</div>
     <div class="note" style="margin-top:7px">🎄 <b>슈탈호프 중세 마켓(12/30) 2인 €10</b> — 약 1.5만원. 드레스덴에서 유일하게 <b>입장료를 받는</b> 마켓이다(라우흐네히테 기간). 나머지 네 도시 마켓은 전부 무료.</div>
     <div class="note" style="margin-top:7px">🚄 <b>잘츠부르크 당일치기(12/28)</b> — 기차 2인 왕복 <b>€110.60 은 결제 완료</b>(위 확정 소계에 포함). 남은 현지 비용은 잘츠부르크 카드 2인 €70 + 식사 €80 = <b>€150, 약 22만원</b>이다.</div>
@@ -647,7 +648,7 @@ select,input[type=text]{width:100%;padding:11px 12px;font-size:14px;background:v
       <div class="mini"><div class="k">기록된 일수</div><div class="v" id="e-days">0일</div></div>
       <div class="mini"><div class="k">하루 평균</div><div class="v" id="e-avg">0원</div></div>
     </div>
-    <div class="note">현지 예산 <b>261만 원</b>(항공·숙소·선결제 입장권 제외한 잔여) 기준 · 2인 합산 · 환산은 계획표의 대략 환율 사용</div>
+    <div class="note">현지 예산 <b>256만 원</b>(항공·숙소·선결제 입장권 제외한 잔여) 기준 · 2인 합산 · 환산은 계획표의 대략 환율 사용</div>
   </div>
 
   <h2 class="sec">지출 추가</h2>
@@ -981,7 +982,7 @@ const DAYS = [
  ]},
 {d:'2026-12-31',w:'목',city:'pra',ct:'프라하',t:'프라하성 + 새해 전야',sum:'프라하성 09:00 → 스트라호프 12:00 → 말라스트라나 · 23:00 카운트다운',
  items:[
-  {tm:'09:00',nm:'프라하성',en:'Prague Castle',ds:'성 비투스 대성당 · 황금소로 · **건물 개장이 09:00** 이라 문 열자마자 들어간다<br>숙소에서 트램 22번으로 약 25분 — **08:30 에는 나설 것**',tip:'**아침 일찍이 정답이다** — 단체 관광은 10시 이후에 몰린다. 황금소로는 16:00 이후 무료지만 그때는 내부 전시가 닫힌다',q:'Prague Castle'},
+  {tm:'09:00',nm:'프라하성',fx:1,en:'Pražský hrad · Main Circuit',ds:'✅ **예약 완료 · 2인 47,841원** · GetYourGuide 예약번호 끝4 **BZGH**<br>**성 비투스 대성당 · 구왕궁 · 성 이르지 바실리카 · 황금소로** 네 곳<br>**각 건물 입구에서 QR 을 스캔**한다 — 집합 장소는 없고 아무 건물부터 들어가도 된다',warn:'⏰ **12/31 은 대성당이 15:00 에 닫는다**(마지막 입장 14:40) — 평소 16:00 보다 한 시간 이르다. **09:00 에 들어가는 우리 일정은 문제없다**<br>⚠️ 나머지 세 건물은 **16:00 마감**(마지막 입장 15:40)<br>⚠️ **각 건물은 한 번씩만** 입장된다 — 나왔다 다시 못 들어간다<br>📵 **플래시 촬영 금지** · 로브코비츠 궁전은 **이 표에 없다**',tip:'🖨 **QR 을 출력하거나 캡처해 둘 것** — 영하에서 폰 배터리가 절반으로 준다. 이 날은 **23:00 카운트다운까지 14시간**짜리다<br>📅 표는 **이틀짜리라 1/1 에도 유효**하다 — 다만 1/1 대성당은 **12:30 부터**다',q:'Prague Castle'},
   {tm:'12:00',nm:'점심 — 스트라호프 수도원 양조장',fx:1,en:'Klášterní pivovar Strahov · Strahovské nádvoří 301',ds:'**12:00 · 2인 예약 확정** — 「그날은 평소대로 영업하니 점심도 정상입니다」<br>**프라하성에서 도보 10분**, 같은 언덕 위다 · 11:45 에 성에서 내려오면 맞는다',tip:'수도원에서 직접 빚는 **St. Norbert** 맥주와 체코 가정식. 평소 매일 10:00~22:00 · ☎ +420 734 852 382',warn:'⚠️ 언덕 위라 **내려올 때 길이 미끄러울 수 있다.** 식사 뒤 구시가까지는 트램이 편하다',q:'Klasterni pivovar Strahov Praha'},
   {tm:'13:30',nm:'말라스트라나 골목 산책',en:'Malá Strana',ds:'스트라호프에서 **언덕을 걸어 내려오며** 보는 구간이다 · 네루도바 거리의 **문장(紋章) 간판**들이 볼거리다<br>성 미쿨라시 성당 · 체르닌 궁전 방향 골목',warn:'⚠️ 언덕길이라 **눈·빙판이면 미끄럽다.** 천천히 내려올 것',q:'Mala Strana Prague'},
   {tm:'15:30',nm:'존 레논 벽',en:'Lennon Wall',ds:'**야외라 휴무가 없다** · 말라스트라나 골목 끝, 캄파 섬 바로 옆이다',q:'Lennon Wall Prague'},
@@ -1416,7 +1417,7 @@ const LISTS = [
 {id:'venue',t:'🎫 명소 — 예약·입장',items:[
  '✅ **세체니 온천** (12/24 **07:00 오픈런**) — 예약하지 않고 **현장 카드 결제**<br>⚠️ **12/24 는 07:00~13:00 단축 영업.** 06:30 에 나서 **06:50 에는 매표소 앞**에 설 것<br>사물함은 **캐비닛**이면 충분하다(캐빈보다 싸다)',
  '✅ **벨베데레 상궁** (12/26 10:00) — **투어로 간다. 개별 예약 불필요**<br>🔴 **입장료 2인 €46 을 유로 현금으로** 미팅 때 가이드에게',
- '🟡 **프라하성** (12/31 09:00) — 온라인 구매 시 매표 줄 생략 · 메인 서킷 450 CZK',
+ '✅ **프라하성** (12/31 09:00) — **예약 완료 2인 47,841원** · GetYourGuide 끝4 **BZGH**<br>⏰ **12/31 은 대성당이 15:00 에 닫는다**(평소 16:00) — 09:00 입장이라 문제없다<br>🖨 **QR 을 출력하거나 캡처**해 둘 것 — 추위에 배터리가 반으로 준다',
  '🟢 **잘츠부르크** (12/28) — 예약 불필요. 성 €15.50~19.20 · 모차르트 생가 €15',
  '🟢 **드레스덴 츠빙거** (12/30 11:15) — 10:00~17:00 · 현장 구매',
  '🟢 **슈탈호프 중세 마켓** (12/30 16:30) — €5/인 · 11:00~21:30',
@@ -3168,7 +3169,8 @@ const EKEY='xmas-trip-2026-exp';
 const CATS=[['식비','🍽️'],['교통','🚇'],['입장료','🎫'],['마켓·쇼핑','🛍️'],['카페·간식','☕'],['기타','💼']];
 const CITYCUR={bud:'HUF',vie:'EUR',pra:'CZK',drs:'EUR',sbg:'EUR',air:'KRW'};
 const CITYNM={bud:'부다페스트',vie:'비엔나',pra:'프라하',drs:'드레스덴',sbg:'잘츠부르크',air:'이동·기타'};
-const BUDGET=2610090;   /* 1,000만 − 확정 소계 7,389,910 (실제 결제액 기준)
+const BUDGET=2562249;   /* 1,000만 − 확정 소계 7,437,751 (실제 결제액 기준)
+                           2026-12-11 프라하성 2인 47,841원 추가 — 7,389,910 → 7,437,751
                            2026-12-07 스냅투어 118,000원 취소 — 7,448,820 → 7,330,820
                            2026-12-10 여행자보험 2인 묶음 55,260원 → 같은 날 해지 → 각자 재가입
                            남편 31,020 + 아내 28,070 = 59,090원 — 7,330,820 → 7,389,910
