@@ -19,12 +19,16 @@
    **다른 세 검사가 전부 통과하고 build-offline.py 도 멀쩡히 돈다.**
    브라우저만 백지가 된다. 2026-12-10 에 실제로 당해서 넣었다.
 
-4. **중복 키** — 한 객체 안에 `ds:` 같은 키가 두 번 들어간 곳.
+4. **괄호 짝** — 데이터 배열이 닫힐 때 중괄호가 0 으로 안 돌아오는 곳.
+   항목을 줄여 쓸 때 마지막 줄의 `'},` 를 `',` 로 적으면 객체가 안 닫힌다.
+   **다른 검사가 전부 통과한다.** 2026-12-11 에 실제로 당해서 넣었다.
+
+5. **중복 키** — 한 객체 안에 `ds:` 같은 키가 두 번 들어간 곳.
    JS 는 **뒤엣것이 앞엣것을 조용히 덮는다** — 에러도 안 나고 화면에도 안 뜨니
    적어 둔 내용이 통째로 사라진 줄 아무도 모른다.
    항목에 내용을 덧붙일 때 키를 새로 쓰면 생긴다.
 
-넷 다 통과하면 exit 0, 하나라도 걸리면 exit 1.
+다섯 다 통과하면 exit 0, 하나라도 걸리면 exit 1.
 """
 import io
 import re
@@ -171,10 +175,56 @@ def check_quotes(text):
     return bad
 
 
+def check_braces(text):
+    """데이터 배열이 닫힐 때 중괄호가 0 으로 안 돌아오는 곳 — 항목이 안 닫힌 것이다.
+
+    항목을 줄여 쓸 때 마지막 줄의 `'},` 를 `',` 로 적으면 이렇게 된다.
+    객체가 안 닫혀 **JS 전체가 SyntaxError 로 죽는데**, 쉼표·마크업·중복키·따옴표
+    검사가 전부 통과한다. 2026-12-11 에 실제로 당했다.
+    """
+    bad = []
+    for m in re.finditer(r'const ([A-Z_]+)\s*=\s*\[', text):
+        name = m.group(1)
+        i = m.end() - 1          # '[' 위치
+        depth_sq = 0             # 대괄호
+        depth_br = 0             # 중괄호
+        q = None
+        n = len(text)
+        while i < n:
+            c = text[i]
+            if q:
+                if c == BS:
+                    i += 2
+                    continue
+                if c == q:
+                    q = None
+                i += 1
+                continue
+            if c in '\'"':
+                q = c
+                i += 1
+                continue
+            if c == '[':
+                depth_sq += 1
+            elif c == ']':
+                depth_sq -= 1
+                if depth_sq == 0:
+                    if depth_br != 0:
+                        bad.append((text.count(chr(10), 0, i) + 1, name, depth_br))
+                    break
+            elif c == '{':
+                depth_br += 1
+            elif c == '}':
+                depth_br -= 1
+            i += 1
+    return bad
+
+
 commas = check_commas(src)
 markup = check_markup(src)
 dupes = check_dupkeys(src)
 quotes = check_quotes(src)
+braces = check_braces(src)
 
 print('검사 대상:', PATH)
 print()
@@ -215,4 +265,13 @@ if quotes:
 else:
     print('✅ 따옴표 짝 정상')
 
-sys.exit(1 if (commas or markup or dupes or quotes) else 0)
+if braces:
+    print('🔴 괄호 짝 안 맞음 %d 건 — 이대로면 앱이 백지가 된다' % len(braces))
+    for n, name, d in braces:
+        print('  %s 배열이 line %d 에서 닫히는데 중괄호가 %+d 남았다' % (name, n, d))
+        print('    항목 끝의 }) 나 }, 를 빠뜨린 곳을 찾을 것')
+    print()
+else:
+    print('✅ 괄호 짝 정상')
+
+sys.exit(1 if (commas or markup or dupes or quotes or braces) else 0)
