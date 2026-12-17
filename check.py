@@ -48,9 +48,15 @@ def check_commas(text):
     for n, line in enumerate(lines[:-1], start=1):
         cur = line.rstrip()
         nxt = lines[n].lstrip()
-        if not (cur.lstrip().startswith("'") and cur.endswith("'") and not cur.endswith("',")):
+        # (1) 문자열 항목  '...'  뒤에 쉼표가 빠진 경우
+        if (cur.lstrip().startswith("'") and cur.endswith("'")
+                and not cur.endswith("',") and nxt.startswith("'")):
+            bad.append((n, cur[-70:], nxt[:70]))
             continue
-        if nxt.startswith("'"):
+        # (2) 객체 항목  {...}  뒤에 쉼표가 빠진 경우
+        #     }  바로 다음 줄이  {key:  로 시작하면 쉼표가 빠진 것이다.
+        #     2026-12-17 대성당 항목을 끼우다 또 냈다. 세 번째다.
+        if cur.endswith('}') and not cur.endswith('},') and re.match(r"\{[A-Za-z_]+:", nxt):
             bad.append((n, cur[-70:], nxt[:70]))
     return bad
 
