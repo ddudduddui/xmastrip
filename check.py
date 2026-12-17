@@ -226,11 +226,28 @@ def check_braces(text):
     return bad
 
 
+# em() 을 안 거치는 필드들 — esc() 로만 지나가서 ** 가 화면에 그대로 찍힌다.
+# nm·en 은 2026-12-17 에, seat 는 같은 날 또 당했다. 세 번째를 막으려고 박아 둔다.
+PLAIN_FIELDS = ('nm', 'en', 'seat', 'rt', 'pnr', 'tno', 'ct', 'city', 'mt', 'tag', 'pr')
+
+
+def check_plain_markup(text):
+    """평문으로 출력되는 필드에 ** 가 들어간 곳 — 별표가 그대로 화면에 찍힌다."""
+    bad = []
+    pat = re.compile(r"\b(%s):'((?:[^'\\]|\\.)*)'" % '|'.join(PLAIN_FIELDS))
+    for m in pat.finditer(text):
+        if '**' in m.group(2):
+            n = text.count(chr(10), 0, m.start()) + 1
+            bad.append((n, m.group(1), m.group(2)[:70]))
+    return bad
+
+
 commas = check_commas(src)
 markup = check_markup(src)
 dupes = check_dupkeys(src)
 quotes = check_quotes(src)
 braces = check_braces(src)
+plain  = check_plain_markup(src)
 
 print('검사 대상:', PATH)
 print()
@@ -280,4 +297,13 @@ if braces:
 else:
     print('✅ 괄호 짝 정상')
 
-sys.exit(1 if (commas or markup or dupes or quotes or braces) else 0)
+if plain:
+    print('🟡 평문 필드에 ** %d 건 — 별표가 화면에 그대로 찍힌다' % len(plain))
+    for n, key, val in plain:
+        print('  line %d : %s 에 ** 가 있다' % (n, key))
+        print('    %s' % val)
+    print()
+else:
+    print('✅ 평문 필드 정상')
+
+sys.exit(1 if (commas or markup or dupes or quotes or braces or plain) else 0)
